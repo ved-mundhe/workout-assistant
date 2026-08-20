@@ -1,0 +1,21 @@
+# Core Computer Vision & AI Pose Detection
+opencv-python>=4.8.0.76
+mediapipe>=0.10.9
+numpy>=1.24.3
+
+# Graphical User Interface & Visualizations
+pygame>=2.5.2
+pygame-menu>=4.4.3
+matplotlib>=3.7.5
+
+# Voice Assistant & Audio Processing
+pyttsx3>=2.90
+SpeechRecognition>=3.10.1
+
+# Backend REST API & Database Services
+Flask>=3.0.0
+Flask-CORS>=4.0.0
+pymongo>=4.6.1
+python-dotenv>=1.0.0
+python-dateutil>=2.8.2
+requests>=2.31.0
