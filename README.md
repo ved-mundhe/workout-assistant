@@ -1,50 +1,30 @@
-# 🏋️ Workout KNIFT - AI Workout Assistant
-
-> **Real-Time AI Exercise Guidance, Posture Correction & Fitness Analytics powered by MediaPipe, OpenCV, and Voice Interaction.**
+# AI Workout Assistant with real time guidance
 
 ---
 
-## 📌 Project Overview
+**AI workout Assistant** is a system designed to track, analyze and guide exercises in real time. Using **MediaPipe Pose** and **OpenCV**, the application extracts 33 3D body landmarks to compute real-time joint angles. By comparing live joint trajectories and movements, the system counts exercise repetitions, detects posture faults, and provides instant audio feedback.
 
-**Workout KNIFT** is an intelligent workout assistant designed to track, guide, and analyze exercises in real time. Using **MediaPipe Pose** and **OpenCV**, the application extracts 33 3D body landmarks to compute real-time joint angles. By comparing live trigonometric joint trajectories against biomechanical threshold ranges, Workout KNIFT counts exercise repetitions, detects posture faults, and provides instant audio feedback via voice synthesis.
-
-Workout KNIFT offers **dual interaction modes**:
-1. **🎙️ Voice Assistant Mode**: Hands-free voice commands using `SpeechRecognition` and voice feedback via `pyttsx3`.
-2. **🖥️ Pygame GUI Mode**: Graphical desktop menu interface built with `pygame-menu`.
+System offers two **interaction modes**:
+1. **Voice Mode**: Hands-free voice commands using `SpeechRecognition` and voice feedback via `pyttsx3`.
+2. **Pygame GUI Mode**: Graphical desktop menu interface built with `pygame-menu`.
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-- **🎯 Pose Landmark Extraction**: Real-time 3D landmark tracking using Google's MediaPipe Pose pipeline.
-- **📐 Biomechanical Angle Analysis**: Vector angle computations using `numpy.arctan2` across key joints (shoulders, elbows, wrists, hips, knees, ankles).
-- **🗣️ Audio Voice Feedback**: Real-time spoken guidance, warm-up timers, repetition counts, and posture warnings ("Move arm closer to body", "Don't swing arms backward").
-- **🏋️ Exercise Suite**:
+- **Pose Landmark Extraction**: Real-time 3D landmark(joints) tracking using Google's MediaPipe Pose pipeline.
+- **Angle Analysis**: Vector angle computations using `numpy.arctan2` across key joints (shoulders, elbows, wrists, hips, knees, ankles).
+- **Voice Feedback**: Real-time spoken guidance, repetition counts, and posture warnings ("Move arm closer to body", "Don't swing arms backward").
+- **Exercises currently available**:
   - **Arms**: Bicep Curls & Hammer Curls.
   - **Chest & Back**: Pull-ups & Incline Dumbbell Press.
   - **Legs**: Forward Lunges.
-- **📊 Visual Progress Analytics**: Matplotlib progress graphs illustrating weekly calorie expenditure and performance metrics.
-- **☁️ Cloud Logging REST API**: Integrated Flask server (`App.py`) with MongoDB Atlas connectivity for persistent workout logs (reps, duration, estimated calories, average heart rate/SpO2).
+- **Progress Analytics**: Matplotlib progress graphs illustrating weekly calorie expenditure and performance metrics.
+- **Cloud Logging REST API**: Integrated Flask server (`App.py`) with MongoDB Atlas connectivity for persistent workout logs (reps, duration, estimated calories).
 
 ---
 
-## 📐 Biomechanical Thresholds & Logic
-
-Workout KNIFT calculates joint angles dynamically using the vector formula:
-
-$$\theta = \left| \operatorname{atan2}(y_C - y_B, x_C - x_B) - \operatorname{atan2}(y_A - y_B, x_A - x_B) \right| \times \frac{180}{\pi}$$
-
-| Exercise | Target Joints / Landmarks | Rep Stage Thresholds | Form Error Detection |
-| :--- | :--- | :--- | :--- |
-| **Bicep Curls** | Shoulder – Elbow – Wrist | Down: $> 90^\circ$<br>Up: $< 20^\circ$ | Shoulder flare / elbow drift $> 30^\circ$ |
-| **Hammer Curls** | Shoulder – Elbow – Wrist | Down: $> 160^\circ$<br>Up: $< 30^\circ$ | Excessive arm swinging $> 30^\circ$ |
-| **Pull-ups** | Shoulder – Elbow – Wrist & Hip | Down: $> 160^\circ$<br>Up: $< 40^\circ$ | Back curvature / hip misalignment $> 135^\circ$ |
-| **Incline Dumbbell Press** | Shoulder – Elbow – Wrist | Down: $< 100^\circ$<br>Up: $> 160^\circ$ | Excessive arm flared back $> 110^\circ$ |
-| **Lunges** | Hip – Knee – Ankle | Down: $> 160^\circ$<br>Up: $< 30^\circ$ | Knee-over-toe overextension $> 30^\circ$ |
-
----
-
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 Workout KNIFT/
@@ -97,48 +77,15 @@ Workout KNIFT/
 
 ---
 
-## 🚀 Getting Started
-
 ### Prerequisites
 
 - **Python**: Version `3.8` or higher installed.
 - **Webcam**: Functional USB or built-in webcam.
 - **Audio Output & Microphone**: Required for Voice Assistant mode.
 
-### ⚙️ Installation & Setup
-
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/your-username/Workout-KNIFT.git
-   cd Workout-KNIFT
-   ```
-
-2. **Create & Activate Virtual Environment**:
-   - **Windows (PowerShell)**:
-     ```powershell
-     python -m venv venv
-     .\venv\Scripts\Activate.ps1
-     ```
-   - **Linux / macOS**:
-     ```bash
-     python3 -m venv venv
-     source venv/bin/activate
-     ```
-
-3. **Install Dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Configure Environment Variables**:
-   Copy `.env.example` to `.env` and set your MongoDB Atlas connection string:
-   ```bash
-   cp .env.example .env
-   ```
-
 ---
 
-## 💻 Usage
+## Usage
 
 ### Running the AI Workout Assistant
 
@@ -147,11 +94,6 @@ Launch the main application from your terminal:
 ```bash
 python Main.py
 ```
-
-Upon launching:
-1. The assistant greets you and asks if you prefer **Voice** or **Menu** mode.
-2. In **Voice Mode**: State your name and command (e.g., *"Arm Workout"*, *"Leg Workout"*, *"Progress"*).
-3. In **Menu Mode**: A graphical window opens where you can click buttons to choose workouts or view your progress graph.
 
 ### Running the Flask REST API Server (Optional)
 
@@ -178,6 +120,3 @@ The Flask server listens at `http://127.0.0.1:5000` with the following endpoints
 
 ---
 
-## 📄 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
